@@ -1,0 +1,20 @@
+# Abror Raximbayev
+
+> Abror Raximbayev — Kotlin va Kotlin Multiplatform o'rganayotgan dasturchi. Urganch davlat universiteti (UrDU) Dastur Injinering talabasi, ARYFMA'da texnik yordam mutaxassisi. Xorazm, O'zbekiston. Portfolio sayti: https://rahimboyev.uz
+
+## Asosiy
+
+- [Portfolio: ABROR.OS](https://rahimboyev.uz/): shaxsiy sayt — tajriba, ko'nikmalar, loyihalar va aloqa. Ism: Abror Raximbayev (Raximboyev / Rahimboyev deb ham yoziladi).
+- [LinkedIn](https://www.linkedin.com/in/abrorraximbayev-909512387): professional profil.
+- [GitHub](https://github.com/abror272): Coffein, Pomodoro, IELTS Accelerator va boshqa ochiq loyihalar.
+
+## Loyihalar
+
+- [Coffein](https://github.com/abror272/Coffein): kofe do'koni uchun onlayn savdo ilovasi.
+- [Pomodoro](https://github.com/abror272/pomodoro): Kotlin konsol ilovasi va React web fokus taymeri.
+- [IELTS Accelerator](https://github.com/abror272/ielts-acccelerator): IELTS tayyorgarligi uchun AI platformasi.
+- [ARSoft](https://github.com/abror272/ARSoft): ushbu portfolio saytining manba kodi.
+
+## Aloqa
+
+- Email: abrorraximbayev272@gmail.com

@@ -5,6 +5,18 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.rahimboyev.uz" }],
+      "destination": "https://rahimboyev.uz/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "ar-dev-eight.vercel.app" }],
+      "destination": "https://rahimboyev.uz/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.rahimboyev.uz" }],
       "destination": "https://rahimboyev.uz/:path*",

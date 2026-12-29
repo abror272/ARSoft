@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import Cursor from "./components/Cursor";
-import ParticleField from "./components/ParticleField";
+import Backdrop from "./components/Backdrop";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -49,7 +49,7 @@ function BootScreen({ onDone }: { onDone: () => void }) {
     <div className="fixed inset-0 z-[100] bg-ink flex items-center justify-center p-6">
       <div className="w-full max-w-xl">
         <div className="flex items-center gap-4">
-          <Logo className="w-12 h-12 md:w-14 md:h-14" />
+          <Logo className="h-11 w-auto md:h-14 text-cream" />
           <div>
             <p className="font-display font-black text-4xl md:text-6xl text-cream tracking-tight leading-none">ABROR<span className="text-lime">.OS</span></p>
             <p className="font-term text-[11px] text-sage tracking-[0.15em] sm:tracking-[0.3em] mt-2">{t.boot.subtitle}</p>
@@ -96,7 +96,7 @@ function Site() {
 
   return (
     <div id="top" className="relative min-h-screen bg-ink text-cream font-body">
-      <Cursor /><ParticleField /><div className="bg-grid fixed inset-0 z-0 pointer-events-none" aria-hidden="true" /><div className="noise" aria-hidden="true" /><Nav />
+      <Cursor /><Backdrop /><div className="noise" aria-hidden="true" /><Nav />
       <main className="relative z-10"><Hero /><About /><Experience /><Skills /><Projects /><Terminal onHack={doHack} onMatrix={doMatrix} onParty={doParty} /><Contact /></main>
       {party && <div className="party-veil" aria-hidden="true" />}{matrix && <MatrixRain />}{glitch && <GlitchOverlay />}{confetti && <Confetti />}<BackToTop />
     </div>

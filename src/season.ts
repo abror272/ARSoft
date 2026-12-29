@@ -1,21 +1,21 @@
 export type Season = "spring" | "summer" | "autumn" | "winter";
 
 export type SeasonPalette = {
-  /** gradient boshidan oxirigacha: yorqin → chuqur */
-  from: string;
-  via: string;
-  to: string;
-  /** monogram va belgi rangi — plashka bilan qarama-qarshi */
-  mark: string;
-  /** belgi ustidagi nozik chiziqlar uchun (masalan, bahor novdasi) */
+  /** asosiy akcent — monogrammaning ikkinchi harfi va nozik chiziqlar uchun */
   accent: string;
+  /** akcentning juda ochiq varianti — fon nurlari uchun */
+  glow: string;
 };
 
+/**
+ * Har fasl uchun bitta akcent rang. Asosiy palitra (ink/cream) butun yil bir xil —
+ * faqat akcent almashadi, shuning uchun brend tanilishi saqlanadi.
+ */
 const PALETTES: Record<Season, SeasonPalette> = {
-  spring: { from: "#F2FFC0", via: "#A8E86A", to: "#3E9B63", mark: "#0B1210", accent: "#E4F7B5" },
-  summer: { from: "#F0FF7A", via: "#C6F24E", to: "#3D8F2E", mark: "#0B1210", accent: "#F7FFCB" },
-  autumn: { from: "#FFD79A", via: "#FF9F43", to: "#A63B12", mark: "#0B1210", accent: "#FFEBC9" },
-  winter: { from: "#E6F4FF", via: "#8FD3F4", to: "#2A5C8A", mark: "#0B1210", accent: "#F4FBFF" },
+  spring: { accent: "#A8E86A", glow: "rgba(168, 232, 106, 0.16)" },
+  summer: { accent: "#C6F24E", glow: "rgba(198, 242, 78, 0.14)" },
+  autumn: { accent: "#FFA24C", glow: "rgba(255, 162, 76, 0.14)" },
+  winter: { accent: "#A5DBEC", glow: "rgba(165, 219, 236, 0.10)" },
 };
 
 /** Oylar bo'yicha fasl: mart–may bahor, iyun–avgust yoz, sent–noy kuz, dek–fev qish. */
@@ -26,7 +26,7 @@ export function seasonFromMonth(monthIndex: number): Season {
   return "winter";
 }
 
-/** Hozirgi fasl O'zbekiston vaqtida (Asia/Tashkent), foydalanuvchi soatiga bog'liq emas. */
+/** Joriy fasl O'zbekiston vaqtida (Asia/Tashkent), foydalanuvchi soatiga bog'liq emas. */
 export function currentSeason(now: Date = new Date()): Season {
   const month = Number(
     new Intl.DateTimeFormat("en-US", { month: "numeric", timeZone: "Asia/Tashkent" }).format(now)

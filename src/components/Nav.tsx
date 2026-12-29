@@ -38,9 +38,9 @@ export default function Nav() {
           />
         </div>
         <nav className="mx-auto max-w-7xl px-5 md:px-8 h-16 flex items-center justify-between">
-          <a href="#top" data-hover className="flex items-center gap-2.5 group">
+          <a href="#top" data-hover aria-label="Abror Raximbayev" className="flex items-center gap-2.5 group">
             <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <Logo className="h-7 w-auto text-cream" />
+              <Logo className="h-8 w-auto text-cream" />
             </span>
             <span className="font-term text-[10px] text-sage hidden sm:block tracking-[0.25em]">
               {t.contact.footer.version}

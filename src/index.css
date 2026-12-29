@@ -269,14 +269,16 @@ body {
   animation: floaty 6s ease-in-out infinite;
 }
 
-@keyframes logo-blink-kf {
-  0%, 55% { opacity: 1; }
-  56%, 100% { opacity: 0.12; }
+/* Logo kursori: terminal prompti kabi miltillaydi. */
+.logo-caret {
+  animation: logo-caret-kf 1.15s steps(1) infinite;
 }
-.logo-blink {
-  animation: logo-blink-kf 1.4s steps(1) infinite;
+
+@keyframes logo-caret-kf {
+  0%, 57% { opacity: 1; }
+  58%, 100% { opacity: 0.22; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-blink { animation: none; }
+  .logo-caret { animation: none; opacity: 1; }
 }

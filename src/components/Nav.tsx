@@ -27,22 +27,22 @@ export default function Nav() {
       <header
         className={`fixed top-0 inset-x-0 z-[70] transition-all duration-500 ${
           scrolled
-            ? "bg-ink/85 backdrop-blur-md border-b border-cream/10"
+            ? "bg-sky-50 backdrop-blur-md border-b border-slate-900/10"
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="h-[3px] bg-cream/10">
+        <div className="h-[3px] bg-slate-900/10">
           <div
-            className="h-full bg-lime"
+            className="h-full bg-slate-900"
             style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
           />
         </div>
         <nav className="mx-auto max-w-7xl px-5 md:px-8 h-16 flex items-center justify-between">
           <a href="#top" data-hover aria-label="Abror Raximbayev" className="flex items-center gap-2.5 group">
             <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <Logo className="h-8 w-auto text-cream" />
+              <Logo className="h-8 w-auto text-slate-900" />
             </span>
-            <span className="font-term text-[10px] text-sage hidden sm:block tracking-[0.25em]">
+            <span className="font-term text-[10px] text-slate-500 hidden sm:block tracking-[0.25em]">
               {t.contact.footer.version}
             </span>
           </a>
@@ -53,15 +53,15 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 data-hover
-                className="font-term text-[11px] tracking-[0.2em] text-cream/70 hover:text-lime transition-colors relative group"
+                className="font-term text-[11px] tracking-[0.2em] text-slate-900/70 hover:text-sky-700 transition-colors relative group"
               >
-                <span className="text-coral/80 mr-1">0{i + 1}.</span>
+                <span className="text-sky-600/80 mr-1">0{i + 1}.</span>
                 {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-lime group-hover:w-full transition-all duration-300" />
+                <span className="absolute -bottom-1 left-0 h-px w-0 bg-slate-900 group-hover:w-full transition-all duration-300" />
               </a>
             ))}
             <LangSwitch />
-            <span className="font-term text-[11px] text-sage border border-cream/15 px-2.5 py-1 tracking-[0.15em] tabular-nums">
+            <span className="font-term text-[11px] text-slate-500 border border-slate-900/15 px-2.5 py-1 tracking-[0.15em] tabular-nums">
               TAS {time}
             </span>
           </div>
@@ -72,16 +72,16 @@ export default function Nav() {
             aria-label={t.nav.menu}
             className="lg:hidden flex flex-col gap-1.5 p-2"
           >
-            <span className={`block h-0.5 w-6 bg-lime transition-transform duration-300 ${open ? "translate-y-2 rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-cream transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-coral transition-transform duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-slate-900 transition-transform duration-300 ${open ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-slate-900 transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-6 bg-sky-600 transition-transform duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`} />
           </button>
         </nav>
       </header>
 
       {/* mobil menyu */}
       <div
-        className={`fixed inset-0 z-[65] lg:hidden bg-ink/95 backdrop-blur-lg transition-all duration-500 ${
+        className={`fixed inset-0 z-[65] lg:hidden bg-sky-50 backdrop-blur-lg transition-all duration-500 ${
           open ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
@@ -91,18 +91,18 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className={`font-display text-2xl sm:text-3xl font-bold text-cream hover:text-lime transition-all duration-500 py-4 border-b border-cream/10 flex items-baseline gap-4 ${
+              className={`font-display text-2xl sm:text-3xl font-bold text-slate-900 hover:text-sky-700 transition-all duration-500 py-4 border-b border-slate-900/10 flex items-baseline gap-4 ${
                 open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
               style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
             >
-              <span className="font-term text-xs text-coral">0{i + 1}</span>
+              <span className="font-term text-xs text-sky-600">0{i + 1}</span>
               {l.label}
             </a>
           ))}
           <div className={`flex items-center justify-between gap-4 mt-8 transition-all duration-500 ${open ? "opacity-100" : "opacity-0"}`}>
             <LangSwitch />
-            <p className="font-term text-xs text-sage tracking-[0.25em] tabular-nums">
+            <p className="font-term text-xs text-slate-500 tracking-[0.25em] tabular-nums">
               {t.nav.tashkent} — {time}
             </p>
           </div>

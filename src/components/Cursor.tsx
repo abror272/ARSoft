@@ -48,10 +48,10 @@ export default function Cursor() {
   return (
     <>
       <div ref={dotRef} aria-hidden="true" className="fixed top-0 left-0 z-[95] pointer-events-none hidden md:block">
-        <div className="w-2 h-2 -ml-1 -mt-1 rounded-full bg-coral" />
+        <div className="w-2 h-2 -ml-1 -mt-1 rounded-full bg-sky-600" />
       </div>
       <div ref={ringRef} aria-hidden="true" className="fixed top-0 left-0 z-[94] pointer-events-none hidden md:block">
-        <div className="w-9 h-9 -ml-[18px] -mt-[18px] rounded-full border border-lime/70" />
+        <div className="w-9 h-9 -ml-[18px] -mt-[18px] rounded-full border border-sky-700/70" />
       </div>
     </>
   );

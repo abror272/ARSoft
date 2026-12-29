@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b1210;
-  --color-ink2: #101a16;
-  --color-ink3: #16241e;
-  --color-cream: #ede8dc;
-  --color-lime: #c6f24e;
-  --color-coral: #ff5c39;
-  --color-sage: #7e967e;
+  /* Osmon palitrasi: och fon, to'q matn, sovuq ko'k akcent */
+  --color-ink: #0a0f14;
+  --color-ink2: #ffffff;
+  --color-ink3: #f4f7fa;
+  --color-cream: #0a0f14;
+  --color-lime: #0369a1;
+  --color-coral: #0284c7;
+  --color-sage: #64748b;
 
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, sans-serif;
@@ -19,30 +20,30 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: #e8f0f6;
+  color: var(--color-ink);
   font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: #0369a1;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1210;
+  background: #e8f0f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #22332b;
-  border: 2px solid #0b1210;
+  background: #b8c9d6;
+  border: 2px solid #e8f0f6;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-lime);
+  background: #0369a1;
 }
 
 /* custom cursor (desktop only) */
@@ -78,11 +79,74 @@ body {
 
 .bg-grid {
   background-image:
-    linear-gradient(rgba(237, 232, 220, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(237, 232, 220, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(10, 15, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 15, 20, 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%);
+}
+
+/* ---- Osmon foni ------------------------------------------------------- */
+/* Referens: och ko'k osmon, quyosh nuri, pastda qalin bulut dengizi. */
+
+.sky {
+  background: linear-gradient(to bottom, #86aecb 0%, #9dc0da 14%, #b8d2e5 34%, #d2e3ee 58%, #e8eff2 78%, #f6f2e9 92%, #fbf5ec 100%);
+}
+
+/* quyosh — aniq gardish va tor hala, bulut dengizining tepasida */
+.sky-sun {
+  background:
+    radial-gradient(closest-side, #ffffff 0%, #fffdf4 34%, rgba(255, 247, 224, 0.9) 52%, rgba(255, 236, 197, 0.45) 72%, transparent 88%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+}
+/* quyosh atrofidagi yorug'lik hala — osmonning yonib turishi */
+.sky-sun-glow {
+  background: radial-gradient(closest-side, rgba(255, 245, 226, 0.5) 0%, rgba(255, 238, 210, 0.26) 38%, transparent 74%);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+}
+
+
+/* bulut fotosi: `object-fit: cover` rasmni tepasidan kesadi, ustiga fayldagi
+   gorizont chizig'i ko'rinib qoladi. Shuning uchun element usti sekin-asta
+   ochilib boradi — gorizont osmonga singib ketadi, chok qolmaydi. */
+.clouds-photo {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 14%,
+    rgba(0, 0, 0, 0.26) 30%,
+    rgba(0, 0, 0, 0.55) 46%,
+    rgba(0, 0, 0, 0.82) 62%,
+    #000 80%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 14%,
+    rgba(0, 0, 0, 0.26) 30%,
+    rgba(0, 0, 0, 0.55) 46%,
+    rgba(0, 0, 0, 0.82) 62%,
+    #000 80%
+  );
+}
+
+/* matn ustidagi yumshoq parda — bulut fonida o'qilishini ta'minlaydi */
+.readability {
+  background:
+    radial-gradient(64% 52% at 26% 42%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.34) 46%, transparent 76%),
+    linear-gradient(to bottom, rgba(255,255,255,0.30) 0%, transparent 46%);
+}
+
+/* yuqoridan pastga chuqurlik: tepa bir oz to'qroq, gorizont yorqin */
+.sky-depth {
+  background: linear-gradient(to bottom, rgba(120, 158, 190, 0.20) 0%, rgba(160, 190, 214, 0.06) 34%, transparent 58%, rgba(255, 250, 242, 0.30) 100%);
+}
+
+/* eng yumshoq, eng orqa qatlam — masofa hissi */
+.sky-haze {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.62) 0%, transparent 28%, transparent 58%, rgba(255, 255, 255, 0.42) 100%);
 }
 
 .noise {
@@ -90,8 +154,8 @@ body {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.055;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -269,16 +333,18 @@ body {
   animation: floaty 6s ease-in-out infinite;
 }
 
-/* Logo kursori: terminal prompti kabi miltillaydi. */
-.logo-caret {
-  animation: logo-caret-kf 1.15s steps(1) infinite;
+/* Logo yoyi: yoy chizilib chiqadi, so'ng to'liq shaklga aylanadi. */
+.logo-arc {
+  animation: logo-arc-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  transform-origin: 66px 32px;
 }
 
-@keyframes logo-caret-kf {
-  0%, 57% { opacity: 1; }
-  58%, 100% { opacity: 0.22; }
+@keyframes logo-arc-in {
+  0%   { opacity: 0; transform: scale(0.55) rotate(-24deg); }
+  70%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-caret { animation: none; opacity: 1; }
+  .logo-arc { animation: none; opacity: 1; transform: none; }
 }

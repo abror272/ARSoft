@@ -10,12 +10,15 @@ export type SeasonPalette = {
 /**
  * Har fasl uchun bitta akcent rang. Asosiy palitra (ink/cream) butun yil bir xil —
  * faqat akcent almashadi, shuning uchun brend tanilishi saqlanadi.
+ *
+ * Ranglar och osmon fonida ham, to'q A belgisining yonida ham bir xil darajada
+ * o'qiladigan o'rta ohangda tanlangan (fasl nuri, neon emas).
  */
 const PALETTES: Record<Season, SeasonPalette> = {
-  spring: { accent: "#A8E86A", glow: "rgba(168, 232, 106, 0.16)" },
-  summer: { accent: "#C6F24E", glow: "rgba(198, 242, 78, 0.14)" },
-  autumn: { accent: "#FFA24C", glow: "rgba(255, 162, 76, 0.14)" },
-  winter: { accent: "#A5DBEC", glow: "rgba(165, 219, 236, 0.10)" },
+  spring: { accent: "#7FCBA0", glow: "rgba(127, 203, 160, 0.18)" },
+  summer: { accent: "#F2C14E", glow: "rgba(242, 193, 78, 0.18)" },
+  autumn: { accent: "#DB9057", glow: "rgba(219, 144, 87, 0.18)" },
+  winter: { accent: "#9CC6E0", glow: "rgba(156, 198, 224, 0.18)" },
 };
 
 /** Oylar bo'yicha fasl: mart–may bahor, iyun–avgust yoz, sent–noy kuz, dek–fev qish. */

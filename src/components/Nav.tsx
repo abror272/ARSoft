@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTashkentTime } from "../hooks";
 import { LangSwitch, useLang } from "../i18n";
+import Logo from "./Logo";
 
 export default function Nav() {
   const { t } = useLang();
@@ -39,19 +40,7 @@ export default function Nav() {
         <nav className="mx-auto max-w-7xl px-5 md:px-8 h-16 flex items-center justify-between">
           <a href="#top" data-hover className="flex items-center gap-2.5 group">
             <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-              <svg viewBox="0 0 48 48" className="w-8 h-8" aria-hidden="true">
-                <defs>
-                  <linearGradient id="navlogo" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#C6F24E" />
-                    <stop offset="55%" stopColor="#8FD469" />
-                    <stop offset="100%" stopColor="#3E9B63" />
-                  </linearGradient>
-                </defs>
-                <rect width="48" height="48" rx="11" fill="url(#navlogo)" />
-                <path d="M9 39 24 6l15 33h-7.2L24 20l-7.8 19H9Z" fill="#0B1210" />
-                <rect x="17.5" y="28" width="13" height="4.6" fill="#0B1210" />
-                <rect x="33" y="30" width="6" height="9" fill="#0B1210" className="logo-blink" />
-              </svg>
+              <Logo className="w-8 h-8" />
             </span>
             <span className="font-term text-[10px] text-sage hidden sm:block tracking-[0.25em]">
               {t.contact.footer.version}

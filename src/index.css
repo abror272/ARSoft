@@ -77,15 +77,6 @@ body {
   transform: translateY(0);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(10, 15, 20, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(10, 15, 20, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%);
-}
-
 /* ---- Osmon foni ------------------------------------------------------- */
 /* Qiymatlar referensdan ustun bo'yicha o'lchangan (736x552 rasm):
      balandlik   chap ustun        o'ng ustun
@@ -154,7 +145,46 @@ body {
 /* bulut fotosi: alfa kanali rasmning o'ziga singdirilgan (tepadan shaffof
    boshlanib asset balandligining ~6% ida, ya'ni 28px ichida to'liq ochiladi,
    chegarasi esa to'lqinli qilib notekis qilingan), shuning uchun CSS niqobi
-   kerak emas — brauzer qatlamni to'g'ridan-to'g'ri osmonga qo'shib qo'yadi. */
+   kerak emas — brauzer qatlamni to'g'ridan-to'g'ri osmonga qo'shib qo'yadi.
+
+   Ikki qavat: uzoq (`clouds-far`) xira va pastroq, yaqin (`clouds-near`)
+   aniq va balandroq. Ikkalasi ham ekrandan kengroq va pastdan chiqib
+   turadi — kursor bilan surilganda chetidan bo'sh osmon ochilmaydi,
+   bulutning orqasi ham chizilgan bo'lib qoladi. JS faqat `transform`
+   yozadi, joylashuv esa shu yerda. */
+.clouds-far,
+.clouds-near {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: auto;
+  max-width: none;
+  will-change: transform;
+}
+
+/* uzoq qavat: torroq kadr (2400x300), yaqin dengizning ufqidan ancha tepada
+   turadi — shuning uchun uning tizmasi yaqin bulutlar orqasidan aniq
+   ko'rinib, chuqurlik beradi. Sovuqroq va tekisroq: havo qatlami orqasida,
+   shuning uchun kontrasti past, lekin tizmasi yo'qolib ketmaydi. */
+.clouds-far {
+  width: 130%;
+  margin-left: -65%;
+  bottom: 11%;
+  aspect-ratio: 2400 / 300;
+  opacity: 0.9;
+  filter: saturate(0.78) contrast(1.04) brightness(1.02);
+}
+
+/* yaqin qavat: asosiy foto, aniqroq va balandroq — uzoq qavatning oldida.
+   pastga -6% chiqib turadi: kursor bilan eng yuqoriga surilganda ham
+   qavat pastki chetidan bo'sh osmon ochilmaydi. */
+.clouds-near {
+  width: 116%;
+  margin-left: -58%;
+  bottom: -6%;
+  aspect-ratio: 2400 / 460;
+  opacity: 0.97;
+}
 
 /* matn ustidagi juda yumshoq parda — faqat chap ustunda, matn o'qilishi
    uchun. Osmon rangini o'zgartirmaydi. */

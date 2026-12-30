@@ -10,7 +10,7 @@ export default function About() {
   const { t } = useLang();
   const a = t.about;
   return (
-    <section id="about" className="relative py-20 md:py-32 scroll-mt-20 border-y border-slate-900/10">
+    <section id="about" className="relative py-20 md:py-32 scroll-mt-20 border-y border-slate-900/10 overflow-x-clip">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-12 lg:gap-20 items-start">
           <Reveal>

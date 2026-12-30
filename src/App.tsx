@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import Cursor from "./components/Cursor";
-import ParticleField from "./components/ParticleField";
+import Backdrop from "./components/Backdrop";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -27,7 +27,7 @@ function BackToTop() {
   }, []);
   if (!show) return null;
   return (
-    <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-hover aria-label="Yuqoriga" className="fixed bottom-6 right-6 z-[60] w-11 h-11 border border-lime/60 bg-ink/80 text-lime flex items-center justify-center hover:bg-lime hover:text-ink transition-colors duration-300 backdrop-blur">
+    <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-hover aria-label="Yuqoriga" className="fixed bottom-6 right-6 z-[60] w-11 h-11 border border-sky-700/60 bg-sky-50 text-sky-700 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors duration-300 backdrop-blur">
       <ArrowUp className="w-5 h-5" />
     </button>
   );
@@ -46,23 +46,23 @@ function BootScreen({ onDone }: { onDone: () => void }) {
   }, [onDone, t.boot.lines.length]);
 
   return (
-    <div className="fixed inset-0 z-[100] bg-ink flex items-center justify-center p-6">
+    <div className="fixed inset-0 z-[100] bg-slate-50/95 backdrop-blur-sm flex items-center justify-center p-6">
       <div className="w-full max-w-xl">
         <div className="flex items-center gap-4">
-          <Logo className="w-12 h-12 md:w-14 md:h-14" />
+          <Logo className="h-11 w-auto md:h-14 text-slate-900" />
           <div>
-            <p className="font-display font-black text-4xl md:text-6xl text-cream tracking-tight leading-none">ABROR<span className="text-lime">.OS</span></p>
-            <p className="font-term text-[11px] text-sage tracking-[0.15em] sm:tracking-[0.3em] mt-2">{t.boot.subtitle}</p>
+            <p className="font-display font-black text-4xl md:text-6xl text-slate-900 tracking-tight leading-none">ABROR<span className="text-sky-700">.OS</span></p>
+            <p className="font-term text-[11px] text-slate-500 tracking-[0.15em] sm:tracking-[0.3em] mt-2">{t.boot.subtitle}</p>
           </div>
         </div>
         <div className="font-term text-xs md:text-sm space-y-1.5 min-h-[9.5rem] mt-8 mb-8">
-          {t.boot.lines.slice(0, visibleLines).map((l, i) => <p key={i}><span className={l.s === "run" ? "text-cream/60" : "text-lime"}>{l.s === "ok" ? "[  OK  ]" : "[..  ]"}</span>{" "}<span className="text-cream/80">{l.t}</span></p>)}
-          <span className="caret text-lime">▊</span>
+          {t.boot.lines.slice(0, visibleLines).map((l, i) => <p key={i}><span className={l.s === "run" ? "text-slate-900/60" : "text-sky-700"}>{l.s === "ok" ? "[  OK  ]" : "[..  ]"}</span>{" "}<span className="text-slate-900/80">{l.t}</span></p>)}
+          <span className="caret text-sky-700">▊</span>
         </div>
-        <div className="h-[3px] bg-cream/10 overflow-hidden"><div className="h-full bg-lime transition-all duration-200" style={{ width: `${bootProgress}%` }} /></div>
+        <div className="h-[3px] bg-slate-900/10 overflow-hidden"><div className="h-full bg-slate-900 transition-all duration-200" style={{ width: `${bootProgress}%` }} /></div>
         <div className="flex flex-wrap justify-between items-center gap-2 mt-3">
-          <p className="font-term text-[11px] text-sage tabular-nums">{t.boot.progress} {Math.min(99, Math.floor(bootProgress))}%</p>
-          <button onClick={onDone} data-hover className="font-term text-[11px] tracking-[0.2em] text-cream/50 hover:text-lime transition-colors border border-cream/15 hover:border-lime px-3 py-1.5">{t.boot.skip}</button>
+          <p className="font-term text-[11px] text-slate-500 tabular-nums">{t.boot.progress} {Math.min(99, Math.floor(bootProgress))}%</p>
+          <button onClick={onDone} data-hover className="font-term text-[11px] tracking-[0.2em] text-slate-900/50 hover:text-sky-700 transition-colors border border-slate-900/15 hover:border-sky-700 px-3 py-1.5">{t.boot.skip}</button>
         </div>
       </div>
     </div>
@@ -95,8 +95,8 @@ function Site() {
   if (!booted) return <BootScreen onDone={() => setBooted(true)} />;
 
   return (
-    <div id="top" className="relative min-h-screen bg-ink text-cream font-body">
-      <Cursor /><ParticleField /><div className="bg-grid fixed inset-0 z-0 pointer-events-none" aria-hidden="true" /><div className="noise" aria-hidden="true" /><Nav />
+    <div id="top" className="relative min-h-screen text-slate-900 font-body">
+      <Cursor /><Backdrop /><div className="noise" aria-hidden="true" /><Nav />
       <main className="relative z-10"><Hero /><About /><Experience /><Skills /><Projects /><Terminal onHack={doHack} onMatrix={doMatrix} onParty={doParty} /><Contact /></main>
       {party && <div className="party-veil" aria-hidden="true" />}{matrix && <MatrixRain />}{glitch && <GlitchOverlay />}{confetti && <Confetti />}<BackToTop />
     </div>

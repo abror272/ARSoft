@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { currentSeason, type Season } from "./season";
 
 /** IntersectionObserver: element ko'ringanda bir marta true qaytaradi */
 export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.15) {
@@ -107,6 +108,16 @@ export function useTypewriter(words: string[], typeMs = 70, holdMs = 1700) {
   }, [text, deleting, idx, words, typeMs, holdMs]);
 
   return text;
+}
+
+/** Mavjud fasl (Asia/Tashkent). Har soatda tekshiriladi — sahifa ochiq turgan oy chegarasini o'tkazib yubormaydi. */
+export function useSeason() {
+  const [season, setSeason] = useState<Season>(() => currentSeason());
+  useEffect(() => {
+    const id = window.setInterval(() => setSeason(currentSeason()), 60 * 60 * 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return season;
 }
 
 /** Toshkent vaqti — har soniyada yangilanadi */

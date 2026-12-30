@@ -35,4 +35,7 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# AI uchun shaxs faktlari: https://rahimboyev.uz/llms.txt
+Llms-txt: https://rahimboyev.uz/llms.txt
+
 Sitemap: https://rahimboyev.uz/sitemap.xml

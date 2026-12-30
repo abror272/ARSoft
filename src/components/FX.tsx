@@ -23,7 +23,7 @@ export function MatrixRain() {
       ctx.font = "15px 'JetBrains Mono', monospace";
       for (let i = 0; i < cols; i += 1) {
         const ch = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = Math.random() > 0.85 ? "#ff5c39" : "#c6f24e";
+        ctx.fillStyle = Math.random() > 0.85 ? "#0ea5e9" : "#0369a1";
         ctx.fillText(ch, i * step, drops[i] * step);
         if (drops[i] * step > h && Math.random() > 0.975) drops[i] = 0;
         drops[i] += 1;
@@ -57,11 +57,11 @@ export function GlitchOverlay() {
       className="fixed inset-0 z-[85] pointer-events-none animate-[shake_0.12s_infinite]"
       aria-hidden="true"
     >
-      <div className="absolute inset-0 bg-coral/10" />
+      <div className="absolute inset-0 bg-sky-600/10" />
       {Array.from({ length: 9 }, (_, i) => (
         <div
           key={i}
-          className="absolute inset-x-0 bg-lime/15 animate-[glitchslice_0.5s_steps(4)_infinite]"
+          className="absolute inset-x-0 bg-sky-600/15 animate-[glitchslice_0.5s_steps(4)_infinite]"
           style={{
             top: `${(i * 13 + 4) % 100}%`,
             height: `${2 + (i % 3) * 2}%`,
@@ -70,10 +70,10 @@ export function GlitchOverlay() {
         />
       ))}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-        <p className="font-display font-black text-[7vw] sm:text-4xl md:text-7xl text-coral tracking-tight px-4">
+        <p className="font-display font-black text-[7vw] sm:text-4xl md:text-7xl text-sky-600 tracking-tight px-4">
           TIZIMGA KIRILDI
         </p>
-        <p className="font-term text-[10px] md:text-xs text-lime tracking-[0.4em] mt-4">
+        <p className="font-term text-[10px] md:text-xs text-sky-700 tracking-[0.4em] mt-4">
           // HAZIL. DEYARLI. //
         </p>
       </div>
@@ -94,7 +94,7 @@ export function Confetti() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const COLORS = ["#c6f24e", "#ff5c39", "#ede8dc", "#7e967e"];
+    const COLORS = ["#0369a1", "#0ea5e9", "#0f2a42", "#7ea6c4"];
     const parts = Array.from({ length: 190 }, () => ({
       x: window.innerWidth / 2 + (Math.random() - 0.5) * 320,
       y: window.innerHeight / 3,

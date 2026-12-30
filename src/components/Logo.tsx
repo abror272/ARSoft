@@ -1,21 +1,48 @@
-import { useId } from "react";
+import { useSeason } from "../hooks";
+import { seasonPalette, type Season } from "../season";
 
-/** ABROR.OS logo belgisi: gradient plashka + "A" monogram + terminal kursori */
-export default function Logo({ className = "w-9 h-9", blink = true }: { className?: string; blink?: boolean }) {
-  const gid = useId().replace(/:/g, "");
+/**
+ * Belgi: A harfi + uning yonida o'sadigan yoy.
+ *
+ * Shakl referensdagi kabi: qalin, to'liq geometrik, plashkasiz, soyasiz.
+ * A — ismning birinchi harfi; yoy — ochiq, tugallanmagan shakl, ya'ni
+ * o'rganish va davom etish. Ikkalasi bir xil shtrix og'irligida, bir xil
+ * balandlikda turadi, shuning uchun bitta belgi bo'lib o'qiladi.
+ *
+ * Animatsiya: sahifa yuklanganda yoy chizilib chiqadi (bir marta).
+ * `prefers-reduced-motion` da darhol to'liq ko'rinadi.
+ */
+export default function Logo({
+  className = "h-8 w-auto",
+  season: forcedSeason,
+  animated = true,
+}: {
+  className?: string;
+  /** test/preview uchun aniq fasl; berilmasa joriy fasl olinadi */
+  season?: Season;
+  animated?: boolean;
+}) {
+  const activeSeason = forcedSeason ?? useSeason();
+  const { accent } = seasonPalette(activeSeason);
+
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={`lg${gid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#C6F24E" />
-          <stop offset="55%" stopColor="#8FD469" />
-          <stop offset="100%" stopColor="#3E9B63" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="11" fill={`url(#lg${gid})`} />
-      <path d="M9 39 24 6l15 33h-7.2L24 20l-7.8 19H9Z" fill="#0B1210" />
-      <rect x="17.5" y="28" width="13" height="4.6" fill="#0B1210" />
-      <rect x="33" y="30" width="6" height="9" fill="#0B1210" className={blink ? "logo-blink" : undefined} />
+    <svg
+      viewBox="0 0 96 64"
+      className={className}
+      role="img"
+      aria-label="Abror Raximbayev"
+      data-season={activeSeason}
+      fill="currentColor"
+    >
+      {/* A — qalin, kosasi o'tkir */}
+      <path d="M30 6 L54 58 H42.5 L37.8 47 H22.2 L17.5 58 H6 Z M30 26 L25.4 36 H34.6 Z" />
+      {/* yoy — akcent rangda, chizilib chiqadi */}
+      <path
+        d="M66 6 A26 26 0 0 1 66 58 L66 47.5 A15.5 15.5 0 0 0 66 16.5 Z"
+        fill={accent}
+        className={animated ? "logo-arc" : undefined}
+        pathLength={1}
+      />
     </svg>
   );
 }

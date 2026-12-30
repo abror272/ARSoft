@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b1210;
-  --color-ink2: #101a16;
-  --color-ink3: #16241e;
-  --color-cream: #ede8dc;
-  --color-lime: #c6f24e;
-  --color-coral: #ff5c39;
-  --color-sage: #7e967e;
+  /* Osmon palitrasi: och fon, to'q matn, sovuq ko'k akcent */
+  --color-ink: #0a0f14;
+  --color-ink2: #ffffff;
+  --color-ink3: #f4f7fa;
+  --color-cream: #0a0f14;
+  --color-lime: #0369a1;
+  --color-coral: #0284c7;
+  --color-sage: #64748b;
 
   --font-display: "Unbounded", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, sans-serif;
@@ -19,30 +20,30 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: #e8f0f6;
+  color: var(--color-ink);
   font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: #0369a1;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b1210;
+  background: #e8f0f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #22332b;
-  border: 2px solid #0b1210;
+  background: #b8c9d6;
+  border: 2px solid #e8f0f6;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-lime);
+  background: #0369a1;
 }
 
 /* custom cursor (desktop only) */
@@ -76,13 +77,120 @@ body {
   transform: translateY(0);
 }
 
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(237, 232, 220, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(237, 232, 220, 0.035) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+/* ---- Osmon foni ------------------------------------------------------- */
+/* Qiymatlar referensdan ustun bo'yicha o'lchangan (736x552 rasm):
+     balandlik   chap ustun        o'ng ustun
+      0%        198,216,226       212,228,239
+     24%        221,230,233       217,228,238
+     48%        244,245,240       228,231,236
+     64%        254,245,232       211,217,223
+   Ya'ni osmon ikki o'qli: tepada sovuq ko'k-kulrang, pastga qarab chap
+   tomon iliq kremga (quyosh chapda), o'ng tomon esa ufqqa qadar sovuq
+   bo'lib qoladi. Shuning uchun asos — o'ng ustunning sovuq vertikal
+   gradienti, ustiga chap tomonga qo'yilgan ikki parda: tepada kulrang,
+   pastda iliq nur. Quyosh gardishi yo'q.
+   Bulut dengizi ekran balandligining ~67% idan boshlanadi. */
+
+.sky {
+  background:
+    /* 1. iliq nur — chap tomon bo'ylab pastdan ~35% gacha (referensda chap
+       ustun y=42% da 240,241,237; y=66% da 250,237,223 — r > b) */
+    radial-gradient(
+      70% 74% at 0% 86%,
+      rgba(255, 251, 240, 1) 0%,
+      rgba(255, 249, 235, 0.74) 34%,
+      rgba(255, 245, 227, 0.38) 60%,
+      rgba(255, 243, 224, 0.14) 80%,
+      transparent 92%
+    ),
+    /* 2. sovuq-kulrang parda — tepa chap burchak (198,216,226) */
+    radial-gradient(
+      54% 42% at 0% 0%,
+      rgba(146, 178, 200, 0.40) 0%,
+      rgba(146, 178, 200, 0.19) 44%,
+      transparent 76%
+    ),
+    /* 3. gumbaz: tepa markazda to'yingan ko'k, chetlarda so'nadi */
+    radial-gradient(
+      82% 58% at 50% 0%,
+      rgba(96, 148, 182, 0.30) 0%,
+      rgba(96, 148, 182, 0.14) 42%,
+      transparent 76%
+    ),
+    /* 4. asos: o'ng ustunning sovuq profili */
+    linear-gradient(
+      to bottom,
+      #d4e4ef 0%,
+      #d3e0ed 12%,
+      #d7e3ee 24%,
+      #dde7ee 38%,
+      #e2e8ed 50%,
+      #e1e4e9 60%,
+      #d7dce1 68%,
+      #cdd6dc 76%,
+      #c9d3d9 100%
+    );
+}
+
+/* gorizont halasi — bulut dengizi tepasidagi iliq nur, faqat chap tomonda.
+   Gardish emas, tarqoq nur: juda keng radius va katta blur. */
+.sky-horizon-glow {
+  background:
+    radial-gradient(46% 26% at 22% 70%, rgba(255, 248, 230, 0.50) 0%, rgba(255, 245, 224, 0.20) 46%, transparent 76%),
+    radial-gradient(38% 22% at 6% 74%, rgba(255, 249, 234, 0.40) 0%, transparent 72%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+}
+
+/* bulut fotosi: alfa kanali rasmning o'ziga singdirilgan (tepadan shaffof
+   boshlanib asset balandligining ~6% ida, ya'ni 28px ichida to'liq ochiladi,
+   chegarasi esa to'lqinli qilib notekis qilingan), shuning uchun CSS niqobi
+   kerak emas — brauzer qatlamni to'g'ridan-to'g'ri osmonga qo'shib qo'yadi.
+
+   Ikki qavat: uzoq (`clouds-far`) xira va pastroq, yaqin (`clouds-near`)
+   aniq va balandroq. Ikkalasi ham ekrandan kengroq va pastdan chiqib
+   turadi — kursor bilan surilganda chetidan bo'sh osmon ochilmaydi,
+   bulutning orqasi ham chizilgan bo'lib qoladi. JS faqat `transform`
+   yozadi, joylashuv esa shu yerda. */
+.clouds-far,
+.clouds-near {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: auto;
+  max-width: none;
+  will-change: transform;
+}
+
+/* uzoq qavat: torroq kadr (2400x300), yaqin dengizning ufqidan ancha tepada
+   turadi — shuning uchun uning tizmasi yaqin bulutlar orqasidan aniq
+   ko'rinib, chuqurlik beradi. Sovuqroq va tekisroq: havo qatlami orqasida,
+   shuning uchun kontrasti past, lekin tizmasi yo'qolib ketmaydi. */
+.clouds-far {
+  width: 130%;
+  margin-left: -65%;
+  bottom: 11%;
+  aspect-ratio: 2400 / 300;
+  opacity: 0.9;
+  filter: saturate(0.78) contrast(1.04) brightness(1.02);
+}
+
+/* yaqin qavat: asosiy foto, aniqroq va balandroq — uzoq qavatning oldida.
+   pastga -6% chiqib turadi: kursor bilan eng yuqoriga surilganda ham
+   qavat pastki chetidan bo'sh osmon ochilmaydi. */
+.clouds-near {
+  width: 116%;
+  margin-left: -58%;
+  bottom: -6%;
+  aspect-ratio: 2400 / 460;
+  opacity: 0.97;
+}
+
+/* matn ustidagi juda yumshoq parda — faqat chap ustunda, matn o'qilishi
+   uchun. Osmon rangini o'zgartirmaydi. */
+.readability {
+  background:
+    radial-gradient(40% 34% at 18% 32%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 54%, transparent 82%);
 }
 
 .noise {
@@ -90,8 +198,8 @@ body {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.055;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -269,14 +377,18 @@ body {
   animation: floaty 6s ease-in-out infinite;
 }
 
-@keyframes logo-blink-kf {
-  0%, 55% { opacity: 1; }
-  56%, 100% { opacity: 0.12; }
+/* Logo yoyi: yoy chizilib chiqadi, so'ng to'liq shaklga aylanadi. */
+.logo-arc {
+  animation: logo-arc-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  transform-origin: 66px 32px;
 }
-.logo-blink {
-  animation: logo-blink-kf 1.4s steps(1) infinite;
+
+@keyframes logo-arc-in {
+  0%   { opacity: 0; transform: scale(0.55) rotate(-24deg); }
+  70%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-blink { animation: none; }
+  .logo-arc { animation: none; opacity: 1; transform: none; }
 }

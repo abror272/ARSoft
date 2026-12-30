@@ -869,11 +869,11 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith("**") ? (
-          <span key={i} className="text-cream font-semibold">
+          <span key={i} className="text-slate-900 font-semibold">
             {p.slice(2, -2)}
           </span>
         ) : p.startsWith("[[") ? (
-          <span key={i} className="text-lime font-semibold">
+          <span key={i} className="text-sky-700 font-semibold">
             {p.slice(2, -2)}
           </span>
         ) : (
@@ -887,7 +887,7 @@ export function Rich({ text }: { text: string }) {
 export function LangSwitch({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLang();
   return (
-    <div className={`flex border border-cream/15 ${className}`}>
+    <div className={`flex border border-slate-900/15 ${className}`}>
       {LANGS.map((l) => (
         <button
           key={l}
@@ -895,7 +895,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
           data-hover
           aria-label={l === "uz" ? "O'zbekcha" : l === "en" ? "English" : "Русский"}
           className={`px-2.5 py-1 font-term text-[10px] tracking-[0.12em] transition-colors duration-300 ${
-            lang === l ? "bg-lime text-ink" : "text-cream/60 hover:text-lime"
+            lang === l ? "bg-sky-700 text-white" : "text-slate-900/60 hover:text-sky-700"
           }`}
         >
           {l.toUpperCase()}

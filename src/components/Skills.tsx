@@ -35,10 +35,10 @@ function Bar({
   return (
     <div data-hover>
       <div className="flex justify-between items-baseline font-term text-xs tracking-[0.15em] mb-2">
-        <span className="text-cream/85">{name}</span>
+        <span className="text-slate-900/85">{name}</span>
         <span className={`tabular-nums ${label}`}>{v}%</span>
       </div>
-      <div className="h-[6px] bg-cream/10 overflow-hidden">
+      <div className="h-[6px] bg-slate-900/10 overflow-hidden">
         <div
           className={`h-full ${fill}`}
           style={{
@@ -57,13 +57,13 @@ export default function Skills() {
   const s = t.skills;
 
   return (
-    <section id="skills" className="relative py-20 md:py-32 scroll-mt-20 bg-ink2/40 border-y border-cream/5">
+    <section id="skills" className="relative py-20 md:py-32 scroll-mt-20 border-y border-slate-900/10">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20">
           <div className="lg:sticky lg:top-28 self-start">
             <SectionHead num="03" label={s.label} title={s.title} />
             <Reveal delay={150}>
-              <p className="mt-6 text-cream/60 leading-relaxed max-w-sm">
+              <p className="mt-6 text-slate-900/60 leading-relaxed max-w-sm">
                 {s.note}
               </p>
             </Reveal>
@@ -72,22 +72,22 @@ export default function Skills() {
           <div ref={ref} className="space-y-14">
             <div className="grid md:grid-cols-2 gap-x-12 gap-y-14">
               <div>
-                <p className="font-term text-[11px] tracking-[0.35em] text-coral mb-7 flex items-center gap-3">
-                  {s.group1} <span className="h-px flex-1 bg-cream/10" />
+                <p className="font-term text-[11px] tracking-[0.35em] text-sky-600 mb-7 flex items-center gap-3">
+                  {s.group1} <span className="h-px flex-1 bg-slate-900/10" />
                 </p>
                 <div className="space-y-7">
                   {KOTLIN.map((item, i) => (
-                    <Bar key={item.name} {...item} active={inView} delay={i * 120} fill="bg-lime" label="text-lime" />
+                    <Bar key={item.name} {...item} active={inView} delay={i * 120} fill="bg-slate-900" label="text-sky-700" />
                   ))}
                 </div>
               </div>
               <div>
-                <p className="font-term text-[11px] tracking-[0.35em] text-coral mb-7 flex items-center gap-3">
-                  {s.group2} <span className="h-px flex-1 bg-cream/10" />
+                <p className="font-term text-[11px] tracking-[0.35em] text-sky-600 mb-7 flex items-center gap-3">
+                  {s.group2} <span className="h-px flex-1 bg-slate-900/10" />
                 </p>
                 <div className="space-y-7">
                   {SYSTEM.map((item, i) => (
-                    <Bar key={item.name} {...item} active={inView} delay={i * 120 + 200} fill="bg-cream/70" label="text-cream/70" />
+                    <Bar key={item.name} {...item} active={inView} delay={i * 120 + 200} fill="bg-sky-600" label="text-slate-900/70" />
                   ))}
                 </div>
               </div>
@@ -97,15 +97,15 @@ export default function Skills() {
 
         <Reveal delay={200}>
           <div className="mt-16">
-            <p className="font-term text-[11px] tracking-[0.35em] text-sage mb-5">
-              <span className="text-coral">//</span> {s.extraTitle}
+            <p className="font-term text-[11px] tracking-[0.35em] text-slate-500 mb-5">
+              <span className="text-sky-600">//</span> {s.extraTitle}
             </p>
             <div className="flex flex-wrap gap-3">
               {s.extra.map((tag) => (
                 <span
                   key={tag}
                   data-hover
-                  className="font-term text-[11px] tracking-[0.15em] px-4 py-2 border border-cream/15 text-cream/70 hover:border-lime hover:text-lime hover:-translate-y-0.5 transition-all duration-300"
+                  className="font-term text-[11px] tracking-[0.15em] px-4 py-2 border border-slate-900/15 text-slate-900/70 hover:border-sky-700 hover:text-sky-700 hover:-translate-y-0.5 transition-all duration-300"
                 >
                   {tag}
                 </span>

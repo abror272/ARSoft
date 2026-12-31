@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useTashkentTime } from "../hooks";
+import { useScrollLock, useTashkentTime } from "../hooks";
 import { LangSwitch, useLang } from "../i18n";
 import Logo from "./Logo";
 
@@ -10,6 +10,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const time = useTashkentTime();
   const links = t.nav.links;
+  useScrollLock(open);
 
   useEffect(() => {
     const onScroll = () => {
@@ -31,14 +32,8 @@ export default function Nav() {
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="h-[3px] bg-slate-900/10">
-          <div
-            className="h-full bg-slate-900"
-            style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
-          />
-        </div>
         <nav className="mx-auto max-w-7xl px-5 md:px-8 h-16 flex items-center justify-between">
-          <a href="#top" data-hover aria-label="Abror Raximbayev" className="flex items-center gap-2.5 group">
+          <a href="#top" data-hover aria-label="Abror Raximbayev" className="flex items-center gap-2.5 min-h-11 group">
             <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               <Logo className="h-8 w-auto text-slate-900" />
             </span>
@@ -70,13 +65,23 @@ export default function Nav() {
             onClick={() => setOpen(!open)}
             data-hover
             aria-label={t.nav.menu}
-            className="lg:hidden flex flex-col gap-1.5 p-2"
+            aria-expanded={open}
+            className="lg:hidden flex flex-col items-center justify-center gap-1.5 p-2 -mr-2 w-11 h-11"
           >
             <span className={`block h-0.5 w-6 bg-slate-900 transition-transform duration-300 ${open ? "translate-y-2 rotate-45" : ""}`} />
             <span className={`block h-0.5 w-6 bg-slate-900 transition-opacity duration-300 ${open ? "opacity-0" : ""}`} />
             <span className={`block h-0.5 w-6 bg-sky-600 transition-transform duration-300 ${open ? "-translate-y-2 -rotate-45" : ""}`} />
           </button>
         </nav>
+        {/* O'qish progressi — nav ostida, header'ning pastki chegarasi
+            ustida. Ilgari eng tepada turardi va telefonda qora chiziq
+            (notch soyasi) bo'lib ko'rinardi. */}
+        <div className="h-[2px] bg-slate-900/10">
+          <div
+            className="h-full bg-sky-700"
+            style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
+          />
+        </div>
       </header>
 
       {/* mobil menyu */}
@@ -102,7 +107,7 @@ export default function Nav() {
           ))}
           <div className={`flex items-center justify-between gap-4 mt-8 transition-all duration-500 ${open ? "opacity-100" : "opacity-0"}`}>
             <LangSwitch />
-            <p className="font-term text-xs text-slate-500 tracking-[0.25em] tabular-nums">
+            <p className="font-term text-[13px] text-slate-500 tracking-[0.18em] tabular-nums">
               {t.nav.tashkent} — {time}
             </p>
           </div>

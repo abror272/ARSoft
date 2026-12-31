@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Reveal, SectionHead } from "../ui";
+import { useScrollLock } from "../hooks";
 import { useLang } from "../i18n";
 
 type Base = { num: string; title: string; year: string; url?: string; downloadUrl?: string };
@@ -30,6 +31,7 @@ export default function Projects() {
   const p = t.projects;
   const PROJECTS: Project[] = BASE.map((b, i) => ({ ...b, ...p.items[i] }));
   const [sel, setSel] = useState<Project | null>(null);
+  useScrollLock(sel !== null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSel(null); };

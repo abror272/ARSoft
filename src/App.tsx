@@ -27,7 +27,7 @@ function BackToTop() {
   }, []);
   if (!show) return null;
   return (
-    <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-hover aria-label="Yuqoriga" className="fixed bottom-6 right-6 z-[60] w-11 h-11 border border-sky-700/60 bg-sky-50 text-sky-700 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors duration-300 backdrop-blur">
+    <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} data-hover aria-label="Yuqoriga" className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-[60] w-10 h-10 sm:w-11 sm:h-11 border border-sky-700/60 bg-sky-50/90 text-sky-700 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors duration-300 backdrop-blur">
       <ArrowUp className="w-5 h-5" />
     </button>
   );
@@ -62,7 +62,7 @@ function BootScreen({ onDone }: { onDone: () => void }) {
         <div className="h-[3px] bg-slate-900/10 overflow-hidden"><div className="h-full bg-slate-900 transition-all duration-200" style={{ width: `${bootProgress}%` }} /></div>
         <div className="flex flex-wrap justify-between items-center gap-2 mt-3">
           <p className="font-term text-[11px] text-slate-500 tabular-nums">{t.boot.progress} {Math.min(99, Math.floor(bootProgress))}%</p>
-          <button onClick={onDone} data-hover className="font-term text-[11px] tracking-[0.2em] text-slate-900/50 hover:text-sky-700 transition-colors border border-slate-900/15 hover:border-sky-700 px-3 py-1.5">{t.boot.skip}</button>
+          <button onClick={onDone} data-hover className="font-term text-[11px] tracking-[0.2em] text-slate-900/50 hover:text-sky-700 transition-colors border border-slate-900/15 hover:border-sky-700 px-4 py-3 sm:py-1.5">{t.boot.skip}</button>
         </div>
       </div>
     </div>
@@ -95,7 +95,7 @@ function Site() {
   if (!booted) return <BootScreen onDone={() => setBooted(true)} />;
 
   return (
-    <div id="top" className="relative min-h-screen text-slate-900 font-body">
+    <div id="top" className="relative min-h-svh text-slate-900 font-body">
       <Cursor /><Backdrop /><div className="noise" aria-hidden="true" /><Nav />
       <main className="relative z-10"><Hero /><About /><Experience /><Skills /><Projects /><Terminal onHack={doHack} onMatrix={doMatrix} onParty={doParty} /><Contact /></main>
       {party && <div className="party-veil" aria-hidden="true" />}{matrix && <MatrixRain />}{glitch && <GlitchOverlay />}{confetti && <Confetti />}<BackToTop />

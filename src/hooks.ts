@@ -25,6 +25,26 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
   return { ref, inView };
 }
 
+/**
+ * To'liq ekranli qatlam (mobil menyu, loyiha oynasi) ochiq turganda sahifani
+ * qotiradi. Ilgari telefonda menyu ochiq bo'lsa ham barmoq bilan surilganda
+ * orqadagi sahifa siljib ketardi — menyu yopilgach foydalanuvchi butunlay
+ * boshqa joydan davom etardi. `html` da qotiramiz: `body` da `overflow-x:
+ * hidden` bor va u bilan bir o'qda ziddiyat qilmasin (gorizontal kesish
+ * saqlanib qoladi).
+ */
+export function useScrollLock(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = prev;
+    };
+  }, [active]);
+}
+
 const GLYPHS = "!<>-_\\/[]{}—=+*^?#01ХИДЖ";
 
 /** Matnni "dekodlash" effekti: belgilar aralashib, keyin joyiga tushadi */

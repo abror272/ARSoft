@@ -17,7 +17,9 @@ import { useEffect, useRef } from "react";
  *
  * Har bir qavat ekrandan kengroq (116–130%) va pastdan ham chiqib turadi,
  * shuning uchun siljishning eng chekkasida ham bo'sh osmon ochilmaydi —
- * bulutning orqasi ham doim chizilgan bo'lib qoladi.
+ * bulutning orqasi ham doim chizilgan bo'lib qoladi. Pastga siljish
+ * gorizontalga teng kuchli bo'lgani uchun pastki zaxira mos ravishda
+ * kattalashtirilgan.
  *
  * Bulut fotosining alfa kanali rasmning ichida: qatlam yuqorisida butunlay
  * shaffof, tepadagi ~28px (asset balandligining ~6%) ichida to'liq ochiladi.
@@ -30,10 +32,16 @@ import { useEffect, useRef } from "react";
 
 /* kursor eng chetga borganda qavat qancha siljiydi (px). Yaqin qavat
    kattaroq — chuqurlik shundan hosil bo'ladi. Siljish sezilarli bo'lishi
-   kerak: undan kichik qiymatda harakat ko'rinmay "qotib qolgan" tuyuladi. */
+   kerak: undan kichik qiymatda harakat ko'rinmay "qotib qolgan" tuyuladi.
+
+   Vertikal siljish gorizontal bilan bir tartibda bo'lishi shart — aks
+   holda bulut faqat chapga-o'ngga yurgandek tuyuladi. Buni faqat
+   qiymatni oshirib bo'lmaydi: pastga siljish uchun qavat ekran ostidan
+   yetarlicha chiqib turishi kerak (CSS'da `bottom` shu uchun kattaroq),
+   aks holda eng yuqori nuqtada pastki chetidan bo'sh osmon ochiladi. */
 const DRIFT = {
-  far: { x: 40, y: 13 },
-  near: { x: 66, y: 22 },
+  far: { x: 40, y: 34 },
+  near: { x: 66, y: 56 },
 } as const;
 
 /* siljishning tekislanadigan qadami: har freymda farqning shu qismi yopiladi */

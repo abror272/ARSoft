@@ -169,19 +169,24 @@ body {
 .clouds-far {
   width: 130%;
   margin-left: -65%;
-  bottom: 11%;
+  bottom: 17%;
   aspect-ratio: 2400 / 300;
   opacity: 0.9;
   filter: saturate(0.78) contrast(1.04) brightness(1.02);
+  /* Rasmning pastki cheti kesilgan — u ochiq osmon ustida turgani uchun
+     gorizontal chok bo'lib ko'rinadi. Bulut asosini tumanga eritamiz:
+     uzoqdagi qavat shunday ham havoda yo'qolib borishi kerak. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
 }
 
 /* yaqin qavat: asosiy foto, aniqroq va balandroq — uzoq qavatning oldida.
-   pastga -6% chiqib turadi: kursor bilan eng yuqoriga surilganda ham
-   qavat pastki chetidan bo'sh osmon ochilmaydi. */
+   pastga -18% chiqib turadi: kursor bilan eng yuqoriga surilganda (56px)
+   ham qavat pastki chetidan bo'sh osmon ochilmaydi. */
 .clouds-near {
   width: 116%;
   margin-left: -58%;
-  bottom: -6%;
+  bottom: -18%;
   aspect-ratio: 2400 / 460;
   opacity: 0.97;
 }

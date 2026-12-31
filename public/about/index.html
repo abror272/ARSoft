@@ -35,9 +35,15 @@
     />
     <meta name="twitter:image" content="https://rahimboyev.uz/og.png" />
 
-    <meta name="theme-color" content="#0b1210" />
+    <meta name="theme-color" content="#e8f0f6" />
     <link rel="me" href="https://www.linkedin.com/in/abrorraximbayev-909512387" />
     <link rel="me" href="https://github.com/abror272" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -133,7 +139,7 @@
             "about": { "@id": "https://rahimboyev.uz/#person" },
             "mainEntity": { "@id": "https://rahimboyev.uz/#person" },
             "inLanguage": "uz",
-            "dateModified": "2026-12-30T12:00:00+05:00",
+            "dateModified": "2026-12-31T12:00:00+05:00",
             "primaryImageOfPage": "https://rahimboyev.uz/og.png"
           },
           {
@@ -150,82 +156,179 @@
     </script>
 
     <style>
+      /* Landing bilan bir xil dizayn tizimi: och osmon foni, to'q siyoh
+         matn, sky-700 akcent, Unbounded/Manrope/JetBrains Mono shriftlari,
+         o'tkir burchaklar (radius yo'q), 1px chiziqlar. */
       :root {
-        --bg: #0b1210;
-        --ink: #f2efe6;
-        --lime: #c6f24e;
-        --muted: rgba(242, 239, 230, 0.7);
-        --line: rgba(242, 239, 230, 0.14);
-        --card: rgba(242, 239, 230, 0.045);
+        --bg: #e8f0f6;
+        --bg2: #f4f7fa;
+        --ink: #0a0f14;
+        --ink-soft: rgba(10, 15, 20, 0.72);
+        --ink-mute: rgba(10, 15, 20, 0.5);
+        --line: rgba(10, 15, 20, 0.1);
+        --line-strong: rgba(10, 15, 20, 0.15);
+        --sky: #0369a1;
+        --sky-soft: #0284c7;
+        --card: rgba(255, 255, 255, 0.55);
       }
       * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
       body {
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.65;
+        font-family: "Manrope", system-ui, sans-serif;
+        line-height: 1.7;
         font-size: 17px;
       }
-      .wrap { max-width: 50rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
-      a { color: var(--lime); text-decoration: none; border-bottom: 1px solid rgba(198, 242, 78, 0.35); }
-      a:hover { border-bottom-color: var(--lime); }
-      header { border-bottom: 1px solid var(--line); padding-bottom: 1.75rem; margin-bottom: 2rem; }
-      .kicker {
-        margin: 0 0 0.75rem;
-        font-size: 0.72rem;
-        letter-spacing: 0.22em;
+      ::selection { background: var(--sky); color: #fff; }
+      .wrap { max-width: 52rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+
+      /* yuqori panel — landing nav'i bilan bir xil */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(232, 240, 246, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 0.85rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; border: 0; }
+      .brand svg { height: 1.6rem; width: auto; color: var(--ink); display: block; }
+      .brand span {
+        font-family: "Unbounded", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      .brand span em { color: var(--sky); font-style: normal; }
+      .topbar a.back {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: var(--lime);
+        color: var(--ink-soft);
+        border: 1px solid var(--line-strong);
+        padding: 0.45rem 0.7rem;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .topbar a.back:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+      a { color: var(--sky); text-decoration: none; border-bottom: 1px solid rgba(3, 105, 161, 0.3); }
+      a:hover { border-bottom-color: var(--sky); }
+
+      header.page { border-bottom: 1px solid var(--line); padding: 3rem 0 2rem; margin-bottom: 2rem; }
+      .kicker {
+        margin: 0 0 1rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--sky);
       }
       h1 {
-        margin: 0 0 0.5rem;
-        font-size: clamp(2rem, 6vw, 3rem);
-        line-height: 1.1;
+        margin: 0 0 0.85rem;
+        font-family: "Unbounded", system-ui, sans-serif;
+        font-weight: 900;
+        font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+        line-height: 1.02;
         letter-spacing: -0.02em;
       }
-      .sub { margin: 0; color: var(--muted); font-size: 1rem; }
+      .sub { margin: 0; color: var(--ink-soft); font-size: 1rem; max-width: 42rem; }
+
       h2 {
-        margin: 2.75rem 0 0.9rem;
-        font-size: 0.8rem;
-        letter-spacing: 0.18em;
+        margin: 3rem 0 1rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--lime);
+        color: var(--sky);
       }
-      h3 { margin: 1.5rem 0 0.35rem; font-size: 1.05rem; letter-spacing: -0.01em; }
-      p { margin: 0 0 1rem; color: var(--muted); }
-      p strong { color: var(--ink); font-weight: 600; }
-      ul { margin: 0 0 1rem; padding-left: 1.15rem; color: var(--muted); }
-      li { margin: 0 0 0.4rem; }
-      li strong { color: var(--ink); font-weight: 600; }
-      dl { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: 0.55rem 1.25rem; margin: 0 0 1rem; }
-      dt { color: rgba(242, 239, 230, 0.5); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 0.15rem; }
-      dd { margin: 0; color: var(--ink); }
+      h2::before { content: "— "; color: var(--ink-mute); }
+      h3 {
+        margin: 1.6rem 0 0.3rem;
+        font-family: "Unbounded", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+      }
+      h3 + p { margin-top: 0; }
+      p { margin: 0 0 1rem; color: var(--ink-soft); }
+      p strong { color: var(--ink); font-weight: 700; }
+      ul { margin: 0 0 1rem; padding-left: 1.15rem; color: var(--ink-soft); }
+      li { margin: 0 0 0.35rem; }
+      li strong { color: var(--ink); font-weight: 700; }
+
+      dl { display: grid; grid-template-columns: minmax(9rem, 12rem) 1fr; gap: 0; margin: 0 0 1rem; border-top: 1px solid var(--line); }
+      dt, dd { margin: 0; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+      dt {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-mute);
+        padding-right: 1rem;
+      }
+      dd { color: var(--ink); }
+
       .note {
-        border-left: 2px solid var(--lime);
+        border: 1px solid var(--line-strong);
+        border-left: 3px solid var(--sky);
         background: var(--card);
         padding: 1rem 1.15rem;
-        margin: 1.5rem 0;
-        color: var(--muted);
+        margin: 1.75rem 0;
+        color: var(--ink-soft);
       }
       .note strong { color: var(--ink); }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 0 0 1rem; }
-      .card { border: 1px solid var(--line); background: var(--card); padding: 1rem 1.1rem; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 1rem; }
+      .card { background: var(--bg2); padding: 1.15rem 1.2rem; }
       .card h3 { margin-top: 0; }
       .card p { margin-bottom: 0.5rem; font-size: 0.95rem; }
-      .card .stack { margin: 0; font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(242, 239, 230, 0.45); }
-      footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: rgba(242, 239, 230, 0.5); }
+      .card .stack {
+        margin: 0;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        color: var(--ink-mute);
+      }
+      footer {
+        margin-top: 3.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        color: var(--ink-mute);
+      }
       @media (max-width: 32rem) {
-        dl { grid-template-columns: 1fr; gap: 0.15rem; }
-        dt { padding-top: 0.75rem; }
-        dd { margin-bottom: 0.35rem; }
+        body { font-size: 16px; }
+        dl { grid-template-columns: 1fr; }
+        dt { border-bottom: 0; padding-bottom: 0; }
+        dd { padding-top: 0.15rem; }
       }
     </style>
   </head>
   <body>
+    <div class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://rahimboyev.uz/"><svg viewBox="0 0 96 64" aria-hidden="true" fill="currentColor"><path d="M30 6 L54 58 H42.5 L37.8 47 H22.2 L17.5 58 H6 Z M30 26 L25.4 36 H34.6 Z" /><path d="M66 6 A26 26 0 0 1 66 58 L66 47.5 A15.5 15.5 0 0 0 66 16.5 Z" fill="#0284c7" /></svg><span>ABROR<em>.OS</em></span></a>
+        <a class="back" href="https://rahimboyev.uz/">← Portfolio</a>
+      </div>
+    </div>
     <main class="wrap">
-      <header>
+      <header class="page">
         <p class="kicker">Rasmiy tarjimai hol · rahimboyev.uz</p>
         <h1>Abror Raximbayev</h1>
         <p class="sub">
@@ -366,7 +469,7 @@
 
       <footer>
         Bu sahifa <a href="https://rahimboyev.uz/">rahimboyev.uz</a> saytining rasmiy
-        tarjimai hol sahifasi. Oxirgi yangilanish: 2026 yil 30 dekabr.
+        tarjimai hol sahifasi. Oxirgi yangilanish: 2026 yil 31 dekabr.
       </footer>
     </main>
   </body>

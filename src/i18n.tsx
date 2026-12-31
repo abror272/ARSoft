@@ -894,7 +894,8 @@ export function LangSwitch({ className = "" }: { className?: string }) {
           onClick={() => setLang(l)}
           data-hover
           aria-label={l === "uz" ? "O'zbekcha" : l === "en" ? "English" : "Русский"}
-          className={`px-2.5 py-1 font-term text-[10px] tracking-[0.12em] transition-colors duration-300 ${
+          /* telefonda barmoq uchun kattaroq, katta ekranda ixcham */
+          className={`inline-flex items-center justify-center min-h-11 lg:min-h-0 px-3.5 py-3 lg:px-2.5 lg:py-1 font-term text-[11px] lg:text-[10px] tracking-[0.12em] transition-colors duration-300 ${
             lang === l ? "bg-sky-700 text-white" : "text-slate-900/60 hover:text-sky-700"
           }`}
         >

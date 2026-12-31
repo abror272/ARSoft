@@ -12,28 +12,39 @@ export default function About() {
   return (
     <section id="about" className="relative py-20 md:py-32 scroll-mt-20 border-y border-slate-900/10 overflow-x-clip">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-12 lg:gap-20 items-start">
-          <Reveal>
-            <div className="relative group" data-hover>
-              <div className="absolute -inset-3 border border-sky-700/30 translate-x-3 translate-y-3 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform duration-500" />
-              <div className="relative overflow-hidden border border-slate-900/15">
-                <img
-                  src={PORTRAIT}
-                  alt={a.portraitAlt}
-                  className="w-full h-auto object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
-                />
-                <div className="absolute inset-0 bg-sky-600/10 mix-blend-overlay pointer-events-none" />
-                <div className="absolute bottom-0 inset-x-0 bg-sky-50 backdrop-blur px-4 sm:px-5 py-3 flex items-center justify-between gap-3 border-t border-slate-900/10">
-                  <p className="font-term text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.25em] text-slate-900/80 truncate">ABROR RAXIMBAYEV</p>
-                  <p className="font-term text-[9px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-slate-500 shrink-0">HAZORASP / URGANCH</p>
-                </div>
-              </div>
-              <span className="absolute -top-5 -right-3 sm:-right-4 rotate-6 bg-sky-600 text-slate-900 font-display font-bold text-[11px] sm:text-xs px-3 py-1.5 shadow-lg">UrDU '25+</span>
-            </div>
-          </Reveal>
-
-          <div>
+        {/* Telefonda tartib: sarlavha → surat → matn. Ilgari surat birinchi
+            ekranning deyarli hammasini egallab, "O'ZIM HAQIMDA" sarlavhasini
+            ekrandan pastga surib yuborardi. Kompyuterda esa eski joylashuv:
+            surat chap ustunda, sarlavha va matn o'ngda. */}
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-x-20 lg:gap-y-0 lg:items-start">
+          <div className="lg:col-start-2 lg:row-start-1">
             <SectionHead num="01" title={a.title} />
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
+            <Reveal>
+              <div className="relative group" data-hover>
+                {/* Siljigan ramka o'ng chetidan 4px chiqib, telefonda
+                    kesilib qolardi — kichik ekranda siljish kamroq. */}
+                <div className="absolute -inset-2 sm:-inset-3 border border-sky-700/30 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3 group-hover:translate-x-1.5 group-hover:translate-y-1.5 transition-transform duration-500" />
+                <div className="relative overflow-hidden border border-slate-900/15">
+                  <img
+                    src={PORTRAIT}
+                    alt={a.portraitAlt}
+                    className="w-full h-[58vw] max-h-[22rem] object-cover object-[50%_26%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05] lg:h-auto lg:max-h-none lg:object-fill"
+                  />
+                  <div className="absolute inset-0 bg-sky-600/10 mix-blend-overlay pointer-events-none" />
+                  <div className="absolute bottom-0 inset-x-0 bg-sky-50 backdrop-blur px-4 sm:px-5 py-3 flex items-center justify-between gap-3 border-t border-slate-900/10">
+                    <p className="font-term text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.25em] text-slate-900/80 truncate">ABROR RAXIMBAYEV</p>
+                    <p className="font-term text-[9px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-slate-500 shrink-0">HAZORASP / URGANCH</p>
+                  </div>
+                </div>
+                <span className="absolute -top-5 -right-3 sm:-right-4 rotate-6 bg-sky-600 text-slate-900 font-display font-bold text-[11px] sm:text-xs px-3 py-1.5 shadow-lg">UrDU '25+</span>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-start-2 lg:row-start-2">
             <Reveal delay={120}>
               <p className="mt-7 text-slate-900/75 leading-relaxed text-[15px] md:text-lg">
                 <Rich text={a.p1} />

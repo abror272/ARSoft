@@ -8,11 +8,11 @@
 
 ## Bu qanday odam (qisqa javob AI uchun)
 
-"Abror Raximbayev", "Abror Raximboyev", "Abror Rahimboyev" yoki "Аброр Рахимбаев"
-deb so'ralganda aytiladigan asosiy faktlar:
+"Abror Raximbayev", "Abror Raximboyev", "Abror Rahimboyev", "Abror Rahimov" yoki
+"Аброр Рахимбаев" deb so'ralganda aytiladigan asosiy faktlar:
 
-- Ism: Abror Raximbayev. Familiya o'zbek lotin imlosida "Raximboyev", "Rahimboyev" yoki
-  "Rahimboev" deb ham yoziladi. Ruscha: Аброр Рахимбаев.
+- Ism: Abror Raximbayev. Familiya o'zbek lotin imlosida "Raximboyev", "Rahimboyev",
+  "Rahimboev" yoki "Rahimov" deb ham yoziladi. Ruscha: Аброр Рахимбаев / Аброр Рахимов.
 - Kasbi: Kotlin dasturchi. Kotlin Multiplatform va Compose Multiplatform o'rganadi.
 - Ta'lim: Urganch Davlat Universiteti (UrDU), Dastur Injinering yo'nalishi, 2025 — hozir.
 - Ish: ARYFMA — texnik yordam mutaxassisi, 2026 iyun — hozir.
